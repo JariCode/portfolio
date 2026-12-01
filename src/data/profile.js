@@ -15,7 +15,7 @@ export const profile = {
   heroText:
     'Tervetuloa tutustumaan projekteihini ja osaamiseeni. Tämä on paikka, jossa koodi kohtaa käytännön.',
   // Heron koodi-ikkunassa näkyvä osaaminen
-  heroStack: ['React', 'Node.js', 'JavaScript', 'MySQL', 'Robot Framework'],
+  heroStack: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'PHP', 'MySQL', 'WordPress', 'Robot Framework'],
 
   // Esittely
   aboutLead: 'Hei! Nimeni on Jari Karri.',
