@@ -53,9 +53,9 @@ export default function Navbar({ page = 'home' }) {
   // (sama periaate kuin Modal.jsx:ssä)
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, [open]);
 

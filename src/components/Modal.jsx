@@ -26,12 +26,12 @@ export default function Modal({
       if (e.key === 'Escape') onClose();
     };
 
-    document.body.style.overflow = 'hidden'; // sivu ei rullaa modaalin alla
+    document.documentElement.style.overflow = 'hidden'; // sivu ei rullaa modaalin alla
     window.addEventListener('keydown', onKey);
     (initialFocus ?? closeRef).current?.focus();
 
     return () => {
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       window.removeEventListener('keydown', onKey);
       previousFocus?.focus();
     };
