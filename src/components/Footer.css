@@ -201,3 +201,18 @@
     justify-items: start;
   }
 }
+
+/* Puhelin: selostelinkki omalle rivilleen, ettei se jää Jari-Botin taakse.
+   Tiiviimmät välit korvaavat lisärivin, jotta footer ei kasva. */
+@media (max-width: 600px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding-block: 0.5rem 0.7rem;
+  }
+
+  .footer-privacy {
+    display: block;
+  }
+}
