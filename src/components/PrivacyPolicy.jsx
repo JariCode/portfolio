@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
         <section>
           <h3>Mitä tietoja kerätään</h3>
           <p>
-            Vain ne tiedot, jotka itse annat yhteydenottolomakkeella: nimi, sähköpostiosoite ja viesti.
+            Yhteydenottolomakkeella annat nimen, sähköpostiosoitteen ja viestin.
             Viesti tulee sähköpostiini, eikä sivusto tallenna sitä mihinkään. Jari-Botille
             kirjoittamiasi kysymyksiä ei tallenneta eikä lähetetä minnekään: botti toimii kokonaan
             selaimessasi, ja keskustelu katoaa, kun suljet sivun.
@@ -28,7 +28,7 @@ export default function PrivacyPolicy() {
         <section>
           <h3>Mihin niitä käytetään</h3>
           <p>
-            Ainoastaan viestiisi vastaamiseen. Tietoja ei luovuteta eteenpäin eikä käytetä
+            Viestiisi vastaamiseen ja roskapostin estämiseen. Tietoja ei luovuteta eteenpäin eikä käytetä
             markkinointiin. Poistan viestin, kun asia on hoidettu, viimeistään 12 kuukauden kuluttua.
           </p>
         </section>
