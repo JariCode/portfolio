@@ -1,5 +1,5 @@
 .modal--privacy {
-  width: min(100%, 760px);
+  width: min(100%, 960px);
 }
 
 /* Teksti rullaa modaalin sisällä, sulkunappi pysyy paikallaan */
@@ -36,6 +36,7 @@
 }
 
 .privacy p {
+  max-width: none; /* index.css rajaa 68ch:iin, tässä teksti täyttää ikkunan */
   color: var(--muted);
 }
 
