@@ -1,7 +1,7 @@
 import { profile } from '../data/profile.js';
 import './PrivacyPolicy.css';
 
-const UPDATED = '16.11.2026'; // päivitä, kun sisältö muuttuu
+const UPDATED = '14.12.2026'; // päivitä, kun sisältö muuttuu
 
 // Lyhyt tietosuojaseloste: sivu kerää tietoja vain yhteydenottolomakkeella
 export default function PrivacyPolicy() {
@@ -18,6 +18,10 @@ export default function PrivacyPolicy() {
             Viesti tulee sähköpostiini, eikä sivusto tallenna sitä mihinkään. Jari-Botille
             kirjoittamiasi kysymyksiä ei tallenneta eikä lähetetä minnekään: botti toimii kokonaan
             selaimessasi, ja keskustelu katoaa, kun suljet sivun.
+          </p>
+          <p>
+            Lomakkeen roskapostisuojaus tallentaa hetkeksi IP-osoitteestasi lasketun tiivisteen. Se
+            vanhenee 60 sekunnissa ja poistetaan, kun lomakkeelle tulee seuraava pyyntö.
           </p>
         </section>
 
