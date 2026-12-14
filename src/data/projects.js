@@ -18,6 +18,7 @@ export const PROJECTS = [
   { name: 'Kreniter Mind',     desc: 'Projektien, tehtävien ja muistiinpanojen työtila.', tech: ['React', 'Node.js', 'OpenAI'],     tags: ['React'], status: 'wip',  url: 'https://youtu.be/Q8WitiBMVgw?si=qgQhBrtHrA1xFotg', img: 'img/kreniter-mind.webp' },
   { name: 'Selviytymiskori', desc: 'Puhelimeen asennettava ostoslistasovellus.',          tech: ['React', 'PWA'], tags: ['React'], status: 'done', url: 'https://selviytymiskori.jaricode.fi/', img: 'img/selviytymiskori.png', fit: 'contain' },
   { name: 'Lemmyn Lenkit',     desc: 'Kuvapäiväkirja koiran kanssa tehdyistä lenkeistä.', tech: ['WordPress', 'Kartta'],           tags: [],        status: 'done', url: 'https://lemmynlenkit.jaricode.fi/',                img: 'img/lemmynlenkit.webp' },
+  { name: 'Pimeyden Puoti',    desc: 'Harjoitusprojektina tehty verkkokauppa.',           tech: ['WordPress', 'WooCommerce'],        tags: [],        status: 'done', url: 'https://drive.google.com/file/d/1r6ahVhPxJAErmzDSwZe_wc1ouvY4D792/view?usp=sharing', img: 'img/pimeyden_puoti.webp' },
 ];
 
 // Suodatinnapit: id vertautuu tags-kenttään, paitsi 'all' ja 'wip'
