@@ -24,6 +24,16 @@ function respond(int $status, bool $ok, string $message): void {
     exit;
 }
 
+// Jokaisen pyynnön alussa poistetaan vanhentuneet lukkotiedostot (kaikkien lähettäjien).
+// Etuliite rajaa poiston lomakkeen omiin tiedostoihin, muihin temp-tiedostoihin ei kosketa.
+const LOCK_PREFIX = 'jaricode_contact_';
+foreach (glob(sys_get_temp_dir() . '/' . LOCK_PREFIX . '*') ?: [] as $oldLock) {
+    $lockedAt = @filemtime($oldLock); // false, jos toinen pyyntö ehti jo poistaa tiedoston
+    if ($lockedAt !== false && time() - $lockedAt >= WAIT_SECONDS) {
+        @unlink($oldLock);
+    }
+}
+
 // Vain POST
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     respond(405, false, 'Vain POST-pyynnöt sallittu.');
@@ -65,15 +75,13 @@ if ($startedAt <= 0 || (time() * 1000 - $startedAt) < MIN_SECONDS * 1000) {
     respond(400, false, 'Lomake lähetettiin liian nopeasti. Yritä uudelleen.');
 }
 
-// Lähetystahdin rajoitus: IP-osoitteesta tallennetaan vain tiiviste (hash),
-// ja merkintä poistetaan, kun odotusaika on kulunut.
+// Lähetystahdin rajoitus: IP-osoitteesta tallennetaan vain tiiviste (hash) lukkotiedoston nimeen.
+// Vanhentuneet lukot on jo poistettu pyynnön alussa, joten olemassa oleva lukko on voimassa.
+// Odotusajan jälkeen lukko poistuu, kun tähän tiedostoon tulee seuraava pyyntö (keneltä tahansa).
 $ipHash   = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . __FILE__);
-$lockFile = sys_get_temp_dir() . '/jaricode_contact_' . $ipHash;
+$lockFile = sys_get_temp_dir() . '/' . LOCK_PREFIX . $ipHash;
 if (is_file($lockFile)) {
-    if (time() - filemtime($lockFile) < WAIT_SECONDS) {
-        respond(429, false, 'Odota hetki ennen seuraavaa viestiä.');
-    }
-    @unlink($lockFile);
+    respond(429, false, 'Odota hetki ennen seuraavaa viestiä.');
 }
 
 // Siivous: rivinvaihdot pois nimestä ja sähköpostista (estää otsakeinjektion)
@@ -105,9 +113,22 @@ $headers = implode("\r\n", [
 // Ääkköset otsikossa vaativat koodauksen
 $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 
+// Lukko luodaan ennen lähetystä. Tila 'x' onnistuu vain, jos tiedostoa ei vielä ole,
+// joten yhtä aikaa tulevista pyynnöistä vain yksi pääsee läpi.
+$lock = @fopen($lockFile, 'x');
+if ($lock !== false) {
+    fclose($lock);
+} else {
+    clearstatcache();
+    if (is_file($lockFile)) {
+        respond(429, false, 'Odota hetki ennen seuraavaa viestiä.');
+    }
+    // Temp-kansioon ei voi kirjoittaa: viesti lähetetään silti, jottei lomake lakkaa toimimasta
+}
+
 if (!mail(TO_EMAIL, $encodedSubject, $body, $headers, '-f' . FROM_EMAIL)) {
+    @unlink($lockFile); // lähetys epäonnistui, joten käyttäjä saa yrittää heti uudelleen
     respond(500, false, 'Viestin lähetys epäonnistui. Yritä myöhemmin uudelleen.');
 }
 
-@touch($lockFile);
 respond(200, true, 'Viesti lähetetty.');

@@ -37,10 +37,21 @@ Options -Indexes
 
 </IfModule>
 
-# Piilotiedostoihin (esim. .git, .env) ei pääse selaimella
+# ── Piilotiedostot ja -kansiot ──
+# FilesMatch katsoo vain tiedoston omaa nimeä: se estää esim. .htaccess-tiedoston,
+# mutta ei piste-alkuisen kansion sisältöä (esim. .git/config).
 <FilesMatch "^\.">
   Require all denied
 </FilesMatch>
+
+# Piste-alkuiset kansiot ja kaikki niiden sisällä: 403, myös alikansioissa.
+# Poikkeus: .well-known jää auki, koska SSL-varmenteen uusiminen käyttää sitä.
+# Huom: jos alikansion projektilla on oma .htaccess, jossa on RewriteEngine,
+# tämä sääntö ei periydy sinne, vaan esto on lisättävä myös siihen tiedostoon.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F]
+</IfModule>
 
 # ── Lomakkeen vastaanotin ──
 # Pyyntötavan (vain POST) ja koon (10 kt) rajaus hoidetaan contact.php:ssä.
