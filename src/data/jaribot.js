@@ -350,7 +350,7 @@ const ANSWERS = {
   }),
 
   privacy: () => ({
-    text: 'Sivustolla ei ole evästeitä, analytiikkaa eikä seurantaa. Minäkään en tallenna enkä lähetä viestejäsi minnekään: keskustelu katoaa, kun suljet sivun. Pelit tallentavat ennätykset vain selaimeesi.',
+    text: 'Sivustolla ei ole evästeitä, analytiikkaa eikä seurantaa. Minäkään en tallenna enkä lähetä viestejäsi minnekään: keskustelu katoaa, kun suljet sivun. Yhteydenottolomake lähettää Jarille nimesi, sähköpostisi ja viestisi, ja sen roskapostisuojaus tallentaa hetkeksi IP-osoitteestasi lasketun tiivisteen. Pelit tallentavat ennätykset vain selaimeesi. Tarkemmat tiedot löydät tietosuojaselosteesta.',
     chips: START_CHIPS,
   }),
 
