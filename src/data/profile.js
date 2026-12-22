@@ -28,10 +28,11 @@ export const profile = {
     'Etsin aktiivisesti työllistymismahdollisuuksia, joissa voin kehittää taitojani. Olen motivoitunut oppimaan uutta ja tekemään työni huolellisesti.',
 
   // Esittelykuvan ympärillä leijuvat laput.
-  // Järjestys ratkaisee paikan: 6 ensimmäistä vasemmalle, 5 seuraavaa oikealle, viimeinen alareunaan.
+  // Järjestys ratkaisee paikan: 7 ensimmäistä vasemmalle, 5 seuraavaa oikealle, viimeinen alareunaan
+  // (paikat: SPOTS-lista About.jsx:ssä).
   aboutTags: [
     // osaaminen (vasen reuna)
-    'React', 'Node.js', 'JavaScript', 'HTML & CSS', 'MySQL', 'Robot Framework',
+    'React', 'TypeScript', 'Node.js', 'JavaScript', 'HTML & CSS', 'MySQL', 'Robot Framework',
     // harrastukset (oikea reuna)
     'Kamppailulajit', 'Valokuvaus', 'Koira', 'Retkeily', 'Musiikki',
     // alareuna

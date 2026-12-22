@@ -16,12 +16,13 @@ import './About.css';
 // Yksi paikka jokaiselle lapulle: aboutTags-listan järjestys = tämän listan järjestys.
 const SPOTS = [
   // vasen reuna: osaaminen
-  { pos: { top: '2%', left: '-14%' }, depth: 1.4, color: 'cyan' },
-  { pos: { top: '17%', left: '-22%' }, depth: 1.9, color: 'cyan' },
-  { pos: { top: '32%', left: '-12%' }, depth: 1.1, color: 'cyan' },
-  { pos: { top: '47%', left: '-21%' }, depth: 1.7, color: 'cyan' },
-  { pos: { top: '62%', left: '-13%' }, depth: 1.2, color: 'cyan' },
-  { pos: { top: '77%', left: '-24%' }, depth: 1.5, color: 'cyan' },
+  { pos: { top: '0%', left: '-14%' }, depth: 1.4, color: 'cyan' },
+  { pos: { top: '13%', left: '-22%' }, depth: 1.9, color: 'cyan' },
+  { pos: { top: '26%', left: '-12%' }, depth: 1.1, color: 'cyan' },
+  { pos: { top: '39%', left: '-21%' }, depth: 1.7, color: 'cyan' },
+  { pos: { top: '52%', left: '-13%' }, depth: 1.2, color: 'cyan' },
+  { pos: { top: '65%', left: '-24%' }, depth: 1.5, color: 'cyan' },
+  { pos: { top: '78%', left: '-15%' }, depth: 1.3, color: 'cyan' },
   // oikea reuna: harrastukset
   { pos: { top: '-5%', right: '8%' }, depth: 0.8, color: 'magenta' },
   { pos: { top: '12%', right: '-18%' }, depth: 1.6, color: 'magenta' },
