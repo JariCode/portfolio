@@ -207,11 +207,26 @@
   text-shadow: var(--glow-cyan);
 }
 
+/* Kaikki tekstit samassa ruudussa päällekkäin: alue on pisimmän tekstin korkuinen,
+   joten lava ei hypi, kun teksti vaihtuu */
+.proj-text-stack {
+  display: grid;
+}
+
+.proj-text-stack > * {
+  grid-area: 1 / 1;
+}
+
 .proj-text {
   display: grid;
   gap: 1rem;
-  min-height: 15rem; /* lava ei hypi, kun teksti vaihtuu */
   align-content: start;
+}
+
+/* Vain mittaamiseen: ei näy, ei saa fokusta eikä näy ruudunlukijalle */
+.proj-text--sizer {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .proj-text h3 {
@@ -401,10 +416,6 @@
 @media (max-width: 860px) {
   .proj-stage {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .proj-text {
-    min-height: 13rem;
   }
 
   /* Suodattimet yhdellä rivillä, sivuttain rullattavana */

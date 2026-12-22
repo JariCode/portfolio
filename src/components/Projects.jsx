@@ -186,37 +186,55 @@ export default function Projects() {
             <span>{counter(index + 1)}</span> / {counter(list.length)}
           </p>
 
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={project.name}
-              className="proj-text"
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              variants={{
-                hidden: { opacity: 0, y: 12, transition: { duration: 0.2 } },
-                show: { opacity: 1, y: 0, transition: { staggerChildren: 0.07 } },
-              }}
-            >
-              <motion.h3 variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
-                {project.name}
-              </motion.h3>
-              <motion.p variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
-                {project.desc}
-              </motion.p>
-              <motion.ul
-                className="chip-list"
-                variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+          {/* Kaikkien projektien tekstit näkymättöminä samassa ruudussa: alue on aina pisimmän
+              tekstin korkuinen, joten lava ei liikahda, kun otsikko tai kuvaus menee kahdelle riville. */}
+          <div className="proj-text-stack">
+            {PROJECTS.map((p) => (
+              <div key={p.name} className="proj-text proj-text--sizer" aria-hidden="true">
+                <h3>{p.name}</h3>
+                <p>{p.desc}</p>
+                <ul className="chip-list">
+                  {p.tech.map((t) => (
+                    <li key={t} className="chip">{t}</li>
+                  ))}
+                </ul>
+                <div>
+                  <span className="btn">{projectAction(p).label}</span>
+                </div>
+              </div>
+            ))}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={project.name}
+                className="proj-text"
+                initial="hidden"
+                animate="show"
+                exit="hidden"
+                variants={{
+                  hidden: { opacity: 0, y: 12, transition: { duration: 0.2 } },
+                  show: { opacity: 1, y: 0, transition: { staggerChildren: 0.07 } },
+                }}
               >
-                {project.tech.map((t) => (
-                  <li key={t} className="chip">{t}</li>
-                ))}
-              </motion.ul>
-              <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
-                <ActionButton project={project} onVideo={(p, id) => setVideo({ project: p, videoId: id })} />
+                <motion.h3 variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
+                  {project.name}
+                </motion.h3>
+                <motion.p variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
+                  {project.desc}
+                </motion.p>
+                <motion.ul
+                  className="chip-list"
+                  variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                >
+                  {project.tech.map((t) => (
+                    <li key={t} className="chip">{t}</li>
+                  ))}
+                </motion.ul>
+                <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}>
+                  <ActionButton project={project} onVideo={(p, id) => setVideo({ project: p, videoId: id })} />
+                </motion.div>
               </motion.div>
-            </motion.div>
-          </AnimatePresence>
+            </AnimatePresence>
+          </div>
 
           <div className="proj-controls">
             <button type="button" className="proj-arrow" onClick={() => go(-1)} aria-label="Edellinen projekti">
