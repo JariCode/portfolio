@@ -182,20 +182,59 @@ function findNamed(list, text) {
   );
 }
 
-// Tekniikkasuodatin: "react-projektit", "php"
+// Tekniikkasuodatin: "mitä tehty typescriptillä", "react-projektit", "php"
+// keys:  sanan alut, joista tekniikka tunnistetaan. Alle 4 merkin avain vaatii kokonaisen sanan ("ts", "js").
 // label: partitiivi lauseeseen "Projektit, joissa on käytetty …"
+// needsContext: tunnistetaan vain projektikysymyksessä ("onko tämä tekoäly" kuuluu botille itselleen)
+// Järjestys ratkaisee: "node.js" osuu Node.js:ään ennen JavaScriptiä.
 const TECHS = [
-  { key: 'react', label: 'Reactia', match: (p) => p.tech.includes('React') },
-  { key: 'typescript', label: 'TypeScriptiä', match: (p) => p.tech.includes('TypeScript') },
-  { key: 'node', label: 'Node.js:ää', match: (p) => p.tech.includes('Node.js') },
-  { key: 'openai', label: 'OpenAI:ta', match: (p) => p.tech.includes('OpenAI') },
-  { key: 'tekoäly', label: 'tekoälyä', match: (p) => p.tech.includes('OpenAI') },
-  { key: 'php', label: 'PHP:tä', match: (p) => p.tech.includes('PHP') },
-  { key: 'mysql', label: 'MySQL:ää', match: (p) => p.tech.includes('MySQL') },
-  { key: 'mongo', label: 'MongoDB:tä', match: (p) => p.tech.some((t) => t.startsWith('MongoDB') || t === 'MERN') },
-  { key: 'firebase', label: 'Firebasea', match: (p) => p.tech.includes('Firebase') },
-  { key: 'wordpress', label: 'WordPressiä', match: (p) => p.tech.includes('WordPress') },
+  { keys: ['react'], label: 'Reactia', match: (p) => p.tech.includes('React') },
+  { keys: ['typescript', 'ts'], label: 'TypeScriptiä', match: (p) => p.tech.includes('TypeScript') },
+  { keys: ['node'], label: 'Node.js:ää', match: (p) => p.tech.includes('Node.js') },
+  { keys: ['openai', 'chatgpt'], label: 'OpenAI:ta', match: (p) => p.tech.includes('OpenAI') },
+  { keys: ['tekoäly'], label: 'tekoälyä', match: (p) => p.tech.includes('OpenAI'), needsContext: true },
+  { keys: ['php'], label: 'PHP:tä', match: (p) => p.tech.includes('PHP') },
+  { keys: ['mysql'], label: 'MySQL:ää', match: (p) => p.tech.includes('MySQL') },
+  { keys: ['mongo'], label: 'MongoDB:tä', match: (p) => p.tech.some((t) => t.startsWith('MongoDB') || t === 'MERN') },
+  { keys: ['firebase'], label: 'Firebasea', match: (p) => p.tech.includes('Firebase') },
+  { keys: ['wordpress', 'woocommerce'], label: 'WordPressiä', match: (p) => p.tech.includes('WordPress') },
+  { keys: ['javascript', 'js', 'vanilla'], label: 'JavaScriptiä', match: (p) => p.tech.includes('JavaScript') || p.tags.includes('JS') },
 ];
+
+// Projektikysymyksen sanat: "mitä on tehty", "missä käytetty", "react-sovellukset"
+const PROJECT_CONTEXT = /projekt|sovellu|teh|käyt|kayt|toteut|rakenn/;
+
+// Kahden sanan ero merkkeinä (Levenshtein), riittää lyhyille sanoille
+function distance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+// Sana alkaa avaimella. Pitkissä avaimissa sallitaan yksi kirjoitusvirhe ("typscriptillä", "wordpresillä").
+function wordHasKey(word, key) {
+  if (key.length < 4) return word === key;
+  if (word.startsWith(key)) return true;
+  if (key.length < 5) return false;
+  return [-1, 0, 1].some((d) => distance(word.slice(0, key.length + d), key) <= 1);
+}
+
+function findTech(text) {
+  const words = [...new Set([...text.split(' '), ...plain(text).split(' ')])];
+  return (
+    TECHS.find(
+      (t) =>
+        (!t.needsContext || PROJECT_CONTEXT.test(text)) &&
+        t.keys.some((k) => words.some((w) => wordHasKey(w, k) || wordHasKey(w, plain(k)))),
+    ) ?? null
+  );
+}
 
 // Listaa nimet luontevasti: "A, B ja C"
 const list = (items) =>
@@ -381,16 +420,13 @@ export function reply(input, topicId) {
   const project = findNamed(PROJECT_KEYS, text);
   if (project) return answerProject(project);
 
-  const topic = findTopic(text);
-
-  // "React-projektit": tekniikka + projektit-sana
-  if (topic === 'projects' || /projekt|sovellu|tehnyt/.test(text)) {
-    const tech = TECHS.find((t) => text.split(' ').some((w) => w.startsWith(t.key)));
-    if (tech) {
-      const answer = answerTech(tech);
-      if (answer) return answer;
-    }
+  // Tekniikan nimi riittää: "mitä tehty typescriptillä", "react-projektit", "osaako jari php:tä"
+  const tech = findTech(text);
+  if (tech) {
+    const answer = answerTech(tech);
+    if (answer) return answer;
   }
 
+  const topic = findTopic(text);
   return topic ? answerTopic(topic) : FALLBACK;
 }
