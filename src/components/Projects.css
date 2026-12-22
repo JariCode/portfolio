@@ -352,6 +352,13 @@
   animation: none; /* hidas zoomaus leikkaisi reunat */
 }
 
+/* Leveä kuva (esim. 1200×630-somekuva): koko kuva näkyy reunasta reunaan, ylä- ja alapuolelle jää kaista */
+.proj-media-img.proj-img--wide,
+.proj-thumb-img.proj-img--wide {
+  object-fit: contain;
+  animation: none; /* hidas zoomaus leikkaisi reunat */
+}
+
 .proj-thumb .proj-fallback span {
   font-size: 2rem;
 }
