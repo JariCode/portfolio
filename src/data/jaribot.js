@@ -127,7 +127,7 @@ const TOPICS = [
   { id: 'contact', words: ['yhtey', 'yhteys', 'viesti', 'sähköpost', 'email', 'meili', 'puhelin', 'numero', 'soita', 'linkedin', 'github', 'instagram', 'facebook', 'some', 'tavoitt', 'lomake'] },
   { id: 'cv', words: ['cv', 'ansioluett', 'videocv', 'video cv', 'tulost', 'pdf'] },
   { id: 'languages', words: ['kielitai', 'puhuu', 'englant', 'suomen kiel', 'kielet', 'kieliä'] },
-  { id: 'skills', words: ['osaa', 'osaamin', 'taito', 'taitaa', 'tekniik', 'teknolog', 'ohjelmointikiel', 'stack', 'työkalu', 'react', 'node', 'javascript', 'html', 'css', 'mysql', 'robot framework', 'wordpress', 'frontend', 'backend', 'fullstack'] },
+  { id: 'skills', words: ['osaa', 'osaamin', 'taito', 'taitaa', 'tekniik', 'teknolog', 'ohjelmointikiel', 'stack', 'työkalu', 'react', 'node', 'javascript', 'typescript', 'html', 'css', 'mysql', 'robot framework', 'wordpress', 'frontend', 'backend', 'fullstack'] },
   { id: 'projects', words: ['projekt', 'sovellu', 'portfolio', 'tehnyt', 'tehdyt', 'töitä', 'näyt', 'demo', 'traileri', 'appi', 'äpp'] },
   { id: 'hobbies', words: ['harrast', 'vapaaaj', 'koira', 'kamppailu', 'judo', 'valokuv', 'videokuv', 'musiik', 'elokuv', 'retkeil', 'liikun'] },
   { id: 'location', words: ['missä', 'asuu', 'sijain', 'kerava', 'paikkakun', 'kaupunki', 'etätyö', 'etänä'] },
@@ -186,6 +186,7 @@ function findNamed(list, text) {
 // label: partitiivi lauseeseen "Projektit, joissa on käytetty …"
 const TECHS = [
   { key: 'react', label: 'Reactia', match: (p) => p.tech.includes('React') },
+  { key: 'typescript', label: 'TypeScriptiä', match: (p) => p.tech.includes('TypeScript') },
   { key: 'node', label: 'Node.js:ää', match: (p) => p.tech.includes('Node.js') },
   { key: 'openai', label: 'OpenAI:ta', match: (p) => p.tech.includes('OpenAI') },
   { key: 'tekoäly', label: 'tekoälyä', match: (p) => p.tech.includes('OpenAI') },
@@ -251,7 +252,7 @@ const ANSWERS = {
   skills: () => ({
     // Kirjoitettu käsin sujuvaksi kokonaisuudeksi (CV:n taitolista on cv.js:ssä).
     // \n\n jakaa kappaleisiin (JariBotChat.css: white-space: pre-line).
-     text: 'Jari tekee web-sovelluksia sekä käyttöliittymän että palvelimen puolella. Käyttöliittymät syntyvät HTML:llä ja CSS:llä sekä Reactilla tai Vanilla JavaScriptillä, ja palvelinpuolella hän käyttää Node.js:ää ja REST API -rajapintoja. Tietokannoista tuttuja ovat MySQL ja MongoDB Atlas, ja sivustoja on syntynyt myös WordPressillä. Projekteissa on hyödynnetty lisäksi PHP:tä, Firebasea, OpenAI:n rajapintaa ja Phaser-pelimoottoria.\n\nTestaukseen Jari käyttää Robot Frameworkia, hakukoneoptimointiin Screaming Frog SEO Spideria ja tietoturvaskannaukseen OWASP ZAPia. Suunnitteluun hän käyttää Figmaa ja draw.io:ta, grafiikkaan Adobe Photoshopia ja Illustratoria, ja projektien trailerit on editoitu Adobe Premiere Prolla.\n\nOhjelmoinnin apuna Jari käyttää tekoälytyökaluja: ChatGPT, Claude, Codex, Claude Code ja GitHub Copilot. Lisäksi hän tuntee tietoliikenteen perusteet ja verkon aktiivilaitteet.',
+     text: 'Jari tekee web-sovelluksia sekä käyttöliittymän että palvelimen puolella. Käyttöliittymät syntyvät HTML:llä ja CSS:llä sekä Reactilla, TypeScriptillä tai Vanilla JavaScriptillä, ja palvelinpuolella hän käyttää Node.js:ää ja REST API -rajapintoja. Tietokannoista tuttuja ovat MySQL ja MongoDB Atlas, ja sivustoja on syntynyt myös WordPressillä. Projekteissa on hyödynnetty lisäksi PHP:tä, Firebasea, OpenAI:n rajapintaa ja Phaser-pelimoottoria.\n\nTestaukseen Jari käyttää Robot Frameworkia, hakukoneoptimointiin Screaming Frog SEO Spideria ja tietoturvaskannaukseen OWASP ZAPia. Suunnitteluun hän käyttää Figmaa ja draw.io:ta, grafiikkaan Adobe Photoshopia ja Illustratoria, ja projektien trailerit on editoitu Adobe Premiere Prolla.\n\nOhjelmoinnin apuna Jari käyttää tekoälytyökaluja: ChatGPT, Claude, Codex, Claude Code ja GitHub Copilot. Lisäksi hän tuntee tietoliikenteen perusteet ja verkon aktiivilaitteet.',
     links: [{ label: 'Näytä CV', section: SECTION.cv }],
     chips: ['projects', 'certs', 'languages'],
   }),

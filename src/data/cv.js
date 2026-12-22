@@ -41,7 +41,7 @@ export const education = [
 ];
 
 export const skills = [
-  'HTML, CSS', 'JavaScript', 'React', 'Node.js', 'WordPress', 'MySQL', 'MongoDB Atlas',
+  'HTML, CSS', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'WordPress', 'MySQL', 'MongoDB Atlas',
   'REST API:t', 'Robot Framework', 'Screaming Frog SEO Spider', 'OWASP ZAP',
   'Tietoliikenteen perusteet', 'Verkon aktiivilaitteet', 'Figma', 'draw.io',
   'Adobe Photoshop', 'Adobe Illustrator', 'Adobe Premiere Pro',
