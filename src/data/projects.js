@@ -21,7 +21,7 @@ export const PROJECTS = [
   { name: 'Lemmyn Lenkit',     desc: 'Kuvapäiväkirja koiran kanssa tehdyistä lenkeistä.', tech: ['WordPress', 'Kartta'],           tags: [],        status: 'done', url: 'https://lemmynlenkit.jaricode.fi/',                img: 'img/lemmynlenkit.webp' },
   { name: 'Pimeyden Puoti',    desc: 'Harjoitusprojektina tehty verkkokauppa.',           tech: ['WordPress', 'WooCommerce'],        tags: [],        status: 'done', url: 'https://drive.google.com/file/d/1r6ahVhPxJAErmzDSwZe_wc1ouvY4D792/view?usp=sharing', img: 'img/pimeyden_puoti.webp' },
   { name: 'TöpseliSähkö',      desc: 'Näyttää, onko sähkö nyt halpaa ja milloin on päivän halvin aika.', tech: ['React', 'TypeScript'], tags: ['React'], status: 'done', url: 'https://topselisahko.jaricode.fi/', img: 'img/topselisahko.webp', fit: 'wide' },
-  { name: 'WebTarjous',        desc: 'Tarjousten laatiminen verkkopalveluille.',          tech: ['React', 'TypeScript'],             tags: ['React'], status: 'done', url: 'https://webtarjous.jaricode.fi/',                 img: 'img/webtarjous.webp', fit: 'wide' },
+  { name: 'WebTarjous',        desc: 'Yleiskäyttöinen tarjouslaskuri. Täytä tiedot, laske hinta ja tulosta tarjous PDF:ksi.', tech: ['React', 'TypeScript'],             tags: ['React'], status: 'done', url: 'https://webtarjous.jaricode.fi/',                 img: 'img/webtarjous.webp', fit: 'wide' },
 ];
 
 // Suodatinnapit: id vertautuu tags-kenttään, paitsi 'all' ja 'wip'
